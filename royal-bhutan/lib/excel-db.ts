@@ -586,11 +586,16 @@ function loadSeedArchive(): LotteryResult[] {
   }
 }
 
+/** Live Google Sheet owns all dates from 2026-12-25 onward; seed only fills earlier dates. */
+const SEED_CUTOFF_DATE = "2026-12-25";
+
 function mergeWithSeed(liveResults: LotteryResult[]): LotteryResult[] {
   const seed = loadSeedArchive();
   if (seed.length === 0) return liveResults;
   const liveKeys = new Set(liveResults.map((r) => `${r.resultDate}|${r.drawSlotId}`));
-  const fill = seed.filter((s) => !liveKeys.has(`${s.resultDate}|${s.drawSlotId}`));
+  const fill = seed.filter(
+    (s) => s.resultDate < SEED_CUTOFF_DATE && !liveKeys.has(`${s.resultDate}|${s.drawSlotId}`)
+  );
   return [...liveResults, ...fill];
 }
 
