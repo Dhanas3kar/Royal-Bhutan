@@ -1,0 +1,7 @@
+node_modules
+.next
+.env*
+data/*
+!data/december-2026-seed.json
+*.log
+.git
