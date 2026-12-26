@@ -163,7 +163,7 @@ export function WinningHistory({ pageSize = 25 }: { pageSize?: number }) {
                   return (
                     <tr
                       key={r.id}
-                      className={idx % 2 === 0 ? "bg-[#fffaf0]/52 hover:bg-[#fffaf0]/80" : "bg-white/38 hover:bg-[#fffaf0]/80"}
+                      className={idx % 2 === 0 ? "bg-[#fffaf0]/[0.52] hover:bg-[#fffaf0]/80" : "bg-white/[0.38] hover:bg-[#fffaf0]/80"}
                     >
                       <td className="px-4 py-3 text-xs sm:text-sm font-semibold text-rb-navy whitespace-nowrap">
                         <div>{formatShortDate(r.resultDate)}</div>

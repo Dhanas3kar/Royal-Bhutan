@@ -143,7 +143,7 @@ export function MonthlyChart() {
             <table className="w-full border-collapse text-sm">
               <thead>
                 <tr className="bg-[#0b1f4d]/90 text-white">
-                  <th className="sticky left-0 z-10 bg-[#0b1f4d]/92 backdrop-blur-sm text-left px-4 py-3.5 text-xs font-semibold uppercase tracking-wider whitespace-nowrap border-r border-white/20 min-w-[122px]">
+                  <th className="sticky left-0 z-10 bg-[#0b1f4d]/[0.92] backdrop-blur-sm text-left px-4 py-3.5 text-xs font-semibold uppercase tracking-wider whitespace-nowrap border-r border-white/20 min-w-[122px]">
                     Date
                   </th>
                   {slots.map((s) => (
@@ -161,8 +161,8 @@ export function MonthlyChart() {
               </thead>
               <tbody className="divide-y divide-slate-200">
                 {nonEmptyRows.map((row, rIdx) => {
-                  const rowBg = rIdx % 2 === 0 ? "bg-[#fffaf0]/52" : "bg-white/38";
-                  const stickyBg = rIdx % 2 === 0 ? "bg-[#fffaf0]/82" : "bg-white/78";
+                  const rowBg = rIdx % 2 === 0 ? "bg-[#fffaf0]/[0.52]" : "bg-white/[0.38]";
+                  const stickyBg = rIdx % 2 === 0 ? "bg-[#fffaf0]/[0.82]" : "bg-white/[0.78]";
                   return (
                     <tr key={row.date} className={rowBg}>
                       <td

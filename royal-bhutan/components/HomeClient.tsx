@@ -83,7 +83,7 @@ export function HomeClient({
     <div className="space-y-5 sm:space-y-6 max-w-5xl mx-auto">
       {/* Centered date pill + Draw Tabs aligned with Header & HeroNav */}
       <div className="flex flex-col items-center gap-3 text-center">
-        <p className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#fffaf0]/76 backdrop-blur-[3px] border border-white/75 shadow-sm text-xs font-semibold uppercase tracking-[0.12em] text-rb-navy">
+        <p className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#fffaf0]/[0.76] backdrop-blur-[3px] border border-white/75 shadow-sm text-xs font-semibold uppercase tracking-[0.12em] text-rb-navy">
           {formatLongDate(initialDate)}
         </p>
         <DrawTimeTabs

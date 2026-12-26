@@ -52,8 +52,8 @@ export function DrawTimeTabs({
             className={cn(
               "shrink-0 flex items-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-lg border font-semibold text-sm transition-colors whitespace-nowrap backdrop-blur-[3px]",
               active
-                ? "bg-[#0b1f4d]/92 text-white border-[#0b1f4d] shadow-nav"
-                : "bg-[#fffaf0]/74 text-rb-navy border-white/75 hover:bg-[#fffaf0]/92"
+                ? "bg-[#0b1f4d]/[0.92] text-white border-[#0b1f4d] shadow-nav"
+                : "bg-[#fffaf0]/[0.74] text-rb-navy border-white/75 hover:bg-[#fffaf0]/[0.92]"
             )}
           >
             <Clock3 className="w-4 h-4 shrink-0" aria-hidden="true" />

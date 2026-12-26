@@ -1,7 +1,3 @@
-"use client";
-
-import { useState } from "react";
-import { Check, Printer, Share2 } from "lucide-react";
 import type { EnrichedLotteryResult } from "@/lib/types";
 import { PRIZE_TIERS, derivePrizeAllocations } from "@/lib/prizes";
 
@@ -38,8 +34,6 @@ export function ResultCard({
   highlighted = false,
   featured = false,
 }: ResultCardProps) {
-  const [copied, setCopied] = useState(false);
-
   const isPublished = Boolean(result?.winningNumber);
   const drawTime = result?.drawTimeLabel || fallbackTime;
   const drawDateYMD = result?.resultDate || fallbackDate;
@@ -49,39 +43,6 @@ export function ResultCard({
   const allocations = result?.winningNumber
     ? derivePrizeAllocations(result.winningNumber, result.prizeNumbers)
     : [];
-
-  const handleShare = async () => {
-    const lines = PRIZE_TIERS.map((tier) => {
-      const match = allocations.find((a) => a.rank === tier.rank);
-      const val = match ? match.number : placeholderFor(tier.digits);
-      return `${ordinalLabel(tier.rank)} (${tier.pdfAmount}): ${val}`;
-    });
-    const text = [
-      `ROYAL BHUTAN — ${drawTime}`,
-      `${drawNumber ? `Draw No: #${drawNumber} | ` : ""}Draw Date: ${drawDateDMY}`,
-      "",
-      ...lines,
-    ].join("\n");
-
-    if (typeof navigator !== "undefined" && navigator.share) {
-      try {
-        await navigator.share({ title: `Royal Bhutan ${drawTime} Result`, text });
-        return;
-      } catch {
-        // user cancelled — fall through to clipboard
-      }
-    }
-
-    if (typeof navigator !== "undefined" && navigator.clipboard) {
-      try {
-        await navigator.clipboard.writeText(text);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 1800);
-      } catch {
-        // ignore clipboard permission errors
-      }
-    }
-  };
 
   return (
     <article
@@ -168,36 +129,6 @@ export function ResultCard({
             Results for {drawTime || "this draw"} will appear here promptly when announced.
           </p>
         )}
-
-        {/* Bottom Actions: Print result & Share result */}
-        <div className="mt-3 pt-4 border-t border-slate-200 flex items-center justify-between gap-3">
-          <button
-            type="button"
-            onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-rb-navy hover:text-rb-royal transition-colors print:hidden"
-          >
-            <Printer className="w-4 h-4" />
-            <span>Print result</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={handleShare}
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-rb-navy hover:text-rb-royal transition-colors print:hidden"
-          >
-            {copied ? (
-              <>
-                <Check className="w-4 h-4 text-rb-navy" />
-                <span>Copied!</span>
-              </>
-            ) : (
-              <>
-                <Share2 className="w-4 h-4" />
-                <span>Share result</span>
-              </>
-            )}
-          </button>
-        </div>
       </div>
     </article>
   );

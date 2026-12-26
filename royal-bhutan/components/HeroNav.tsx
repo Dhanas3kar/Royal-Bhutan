@@ -33,8 +33,8 @@ export function HeroNav() {
               aria-current={active ? "page" : undefined}
               className={`flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold transition-colors select-none ${
                 active
-                  ? "bg-[#0b1f4d]/92 text-white shadow-sm"
-                  : "bg-[#fffaf0]/68 text-rb-navy hover:bg-[#fffaf0]/88"
+                  ? "bg-[#0b1f4d]/[0.92] text-white shadow-sm"
+                  : "bg-[#fffaf0]/[0.68] text-rb-navy hover:bg-[#fffaf0]/[0.88]"
               }`}
             >
               <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
