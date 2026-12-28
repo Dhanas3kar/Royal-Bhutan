@@ -122,13 +122,6 @@ export function ResultCard({
             );
           })}
         </ul>
-
-        {/* Prompt helper line when draw is awaiting announcement */}
-        {!isPublished && (
-          <p className="text-xs text-rb-muted text-center pt-3 pb-1">
-            Results for {drawTime || "this draw"} will appear here promptly when announced.
-          </p>
-        )}
       </div>
     </article>
   );
